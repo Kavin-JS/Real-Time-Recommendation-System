@@ -1,0 +1,145 @@
+{
+  "seed": 0,
+  "batch_sizes": [
+    1,
+    32,
+    128
+  ],
+  "rows": [
+    {
+      "name": "baseline",
+      "peak_memory_mb": 380.4140625,
+      "latency_ms_bs1": 1.5794053000017054,
+      "throughput_bs1": 633.1497051446644,
+      "latency_ms_bs32": 0.1498380072916324,
+      "throughput_bs32": 6673.874126300158,
+      "latency_ms_bs128": 0.1266261028645725,
+      "throughput_bs128": 7897.265866813474
+    },
+    {
+      "name": "struct@0.25",
+      "peak_memory_mb": 380.09765625,
+      "latency_ms_bs1": 0.6636613333341757,
+      "throughput_bs1": 1506.792621134169,
+      "latency_ms_bs32": 0.06346452083333769,
+      "throughput_bs32": 15756.835265897156,
+      "latency_ms_bs128": 0.0549917013020836,
+      "throughput_bs128": 18184.561967027388,
+      "timed_with": "fp32"
+    },
+    {
+      "name": "struct@0.4",
+      "peak_memory_mb": 379.46875,
+      "latency_ms_bs1": 0.8845310666667198,
+      "throughput_bs1": 1130.542541335959,
+      "latency_ms_bs32": 0.06016048437498256,
+      "throughput_bs32": 16622.206592735565,
+      "latency_ms_bs128": 0.08248922916667864,
+      "throughput_bs128": 12122.7948194229,
+      "timed_with": "fp32"
+    },
+    {
+      "name": "struct@0.5",
+      "peak_memory_mb": 379.609375,
+      "latency_ms_bs1": 1.025302533332706,
+      "throughput_bs1": 975.3218854824624,
+      "latency_ms_bs32": 0.08507958958331822,
+      "throughput_bs32": 11753.700328099287,
+      "latency_ms_bs128": 0.0845209593749896,
+      "throughput_bs128": 11831.384870625447,
+      "timed_with": "fp32"
+    },
+    {
+      "name": "struct@0.65",
+      "peak_memory_mb": 380.12890625,
+      "latency_ms_bs1": 1.0635117999981958,
+      "throughput_bs1": 940.2810575319395,
+      "latency_ms_bs32": 0.11005466249998837,
+      "throughput_bs32": 9086.393772731852,
+      "latency_ms_bs128": 0.09736682708333018,
+      "throughput_bs128": 10270.438402436206,
+      "timed_with": "fp32"
+    },
+    {
+      "name": "struct@0.8",
+      "peak_memory_mb": 380.140625,
+      "latency_ms_bs1": 0.6339480333338088,
+      "throughput_bs1": 1577.416361308348,
+      "latency_ms_bs32": 0.09798423229163689,
+      "throughput_bs32": 10205.723682394475,
+      "latency_ms_bs128": 0.10291668880208309,
+      "throughput_bs128": 9716.597100428278,
+      "timed_with": "fp32"
+    },
+    {
+      "name": "struct@0.5+quant",
+      "peak_memory_mb": 383.77734375,
+      "latency_ms_bs1": 0.8948101999995591,
+      "throughput_bs1": 1117.5554324263321,
+      "latency_ms_bs32": 0.10151999375000997,
+      "throughput_bs32": 9850.27641414627,
+      "latency_ms_bs128": 0.11532308203124528,
+      "throughput_bs128": 8671.290971299772,
+      "timed_with": "int8_dynamic"
+    },
+    {
+      "name": "quant",
+      "peak_memory_mb": 385.5859375,
+      "latency_ms_bs1": 1.2512943000009122,
+      "throughput_bs1": 799.172504821025,
+      "latency_ms_bs32": 0.1810549916666441,
+      "throughput_bs32": 5523.183817219388,
+      "latency_ms_bs128": 0.17023368619790702,
+      "throughput_bs128": 5874.278013562129,
+      "timed_with": "int8_dynamic"
+    },
+    {
+      "name": "unstructured@0.4",
+      "peak_memory_mb": 382.37890625,
+      "latency_ms_bs1": 1.0513844666680445,
+      "throughput_bs1": 951.1268538797347,
+      "latency_ms_bs32": 0.15590487604170514,
+      "throughput_bs32": 6414.167570567172,
+      "latency_ms_bs128": 0.16162397343750062,
+      "throughput_bs128": 6187.200937654811,
+      "timed_with": "fp32"
+    },
+    {
+      "name": "distilled",
+      "peak_memory_mb": 379.76953125,
+      "latency_ms_bs1": 0.4578378333330117,
+      "throughput_bs1": 2184.1794783976334,
+      "latency_ms_bs32": 0.0412164697916495,
+      "throughput_bs32": 24262.14581343405,
+      "latency_ms_bs128": 0.04103600416665761,
+      "throughput_bs128": 24368.844391835682,
+      "timed_with": "fp32"
+    },
+    {
+      "name": "combined",
+      "peak_memory_mb": 384.515625,
+      "latency_ms_bs1": 0.6640378333334713,
+      "throughput_bs1": 1505.9382911663297,
+      "latency_ms_bs32": 0.04662487187504875,
+      "throughput_bs32": 21447.780117872,
+      "latency_ms_bs128": 0.02890215572916392,
+      "throughput_bs128": 34599.49525463746,
+      "timed_with": "int8_dynamic"
+    }
+  ],
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 1,
+    "torch_version": "2.15.0+cu132",
+    "torch_threads": 1,
+    "python": "3.12.3",
+    "device": "cpu",
+    "note": "CPU-only sandbox; no GPU/TensorRT. Timings are specific to this machine."
+  },
+  "caveats": [
+    "Wall-clock on this machine only; architecture-driven, so the same for pre/post-recovery weights.",
+    "Peak memory is peak RSS of a forked child that inherits the parent's loaded libraries; it is dominated by framework overhead at this model size and not a measure of model memory.",
+    "Dynamic INT8 on one CPU core carries per-call overhead; no claim is made about GPU/TensorRT."
+  ]
+}

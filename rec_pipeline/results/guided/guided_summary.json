@@ -1,0 +1,260 @@
+{
+  "provenance": "Actual measured results of this run. Pre-existing results (results/benchmark_results.csv etc.) were produced earlier by scripts/run_all.py and are untouched; numbers are NOT directly comparable because this workflow trains on a slightly smaller train split (a validation split is held out) and scores every model on one fixed set of candidate negatives.",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "thresholds": {
+    "hit_abs": 0.02,
+    "ndcg_abs": 0.02,
+    "hit_rel": null,
+    "ndcg_rel": null
+  },
+  "recovery": {
+    "enabled": true,
+    "lr": 0.0005,
+    "max_steps": 100,
+    "eval_every": 25,
+    "patience": 2,
+    "min_delta": 0.0001,
+    "stop_when_acceptable": true
+  },
+  "selection_rule": "min_flops",
+  "continue_after_accept": true,
+  "baseline_mean": {
+    "val": {
+      "HitRate@10": 0.6888888888888888,
+      "NDCG@10": 0.4975692694716984
+    },
+    "test": {
+      "HitRate@10": 0.668888888888889,
+      "NDCG@10": 0.4737545139701278
+    }
+  },
+  "selection": {
+    "any_acceptable": true,
+    "acceptable": [
+      "struct@0.25",
+      "struct@0.4",
+      "struct@0.5",
+      "struct@0.65",
+      "struct@0.8",
+      "struct@0.5+quant",
+      "quant",
+      "unstructured@0.4"
+    ],
+    "pareto": [
+      "struct@0.25",
+      "struct@0.4",
+      "unstructured@0.4"
+    ],
+    "pareto_with_model_size": [
+      "struct@0.25",
+      "struct@0.4",
+      "struct@0.5+quant",
+      "quant",
+      "unstructured@0.4"
+    ],
+    "recommended": "struct@0.25",
+    "rule": "min_flops",
+    "closest": [],
+    "message": "recommended by rule 'min_flops' among Pareto-optimal acceptable candidates"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 1,
+    "torch_version": "2.15.0+cu132",
+    "torch_threads": 1,
+    "python": "3.12.3",
+    "device": "cpu",
+    "note": "CPU-only sandbox; no GPU/TensorRT. Timings are specific to this machine."
+  },
+  "efficiency_measured_on_seed": 0,
+  "controller_events": {
+    "0": [
+      {
+        "event": "new_last_acceptable",
+        "candidate": "struct@0.25",
+        "stage": "recovered"
+      },
+      {
+        "event": "new_last_acceptable",
+        "candidate": "struct@0.4",
+        "stage": "recovered"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "struct@0.5",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "struct@0.65",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "struct@0.8",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "new_last_acceptable",
+        "candidate": "struct@0.5+quant",
+        "stage": "recovered"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "quant",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "new_last_acceptable",
+        "candidate": "unstructured@0.4",
+        "stage": "recovered"
+      },
+      {
+        "event": "rejected",
+        "candidate": "distilled",
+        "rolled_back_to": "unstructured@0.4",
+        "violations": [
+          "NDCG@10: abs loss 0.0334 > 0.0200"
+        ]
+      },
+      {
+        "event": "rejected",
+        "candidate": "combined",
+        "rolled_back_to": "unstructured@0.4",
+        "violations": [
+          "NDCG@10: abs loss 0.0366 > 0.0200"
+        ]
+      }
+    ],
+    "1": [
+      {
+        "event": "new_last_acceptable",
+        "candidate": "struct@0.25",
+        "stage": "recovered"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "struct@0.4",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "struct@0.5",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "new_last_acceptable",
+        "candidate": "struct@0.65",
+        "stage": "recovered"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "struct@0.8",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "new_last_acceptable",
+        "candidate": "struct@0.5+quant",
+        "stage": "recovered"
+      },
+      {
+        "event": "new_last_acceptable",
+        "candidate": "quant",
+        "stage": "pre"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "unstructured@0.4",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "rejected",
+        "candidate": "distilled",
+        "rolled_back_to": "quant",
+        "violations": [
+          "HitRate@10: abs loss 0.0289 > 0.0200",
+          "NDCG@10: abs loss 0.0357 > 0.0200"
+        ]
+      },
+      {
+        "event": "rejected",
+        "candidate": "combined",
+        "rolled_back_to": "quant",
+        "violations": [
+          "HitRate@10: abs loss 0.0333 > 0.0200",
+          "NDCG@10: abs loss 0.0437 > 0.0200"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "event": "new_last_acceptable",
+        "candidate": "struct@0.25",
+        "stage": "recovered"
+      },
+      {
+        "event": "new_last_acceptable",
+        "candidate": "struct@0.4",
+        "stage": "recovered"
+      },
+      {
+        "event": "new_last_acceptable",
+        "candidate": "struct@0.5",
+        "stage": "recovered"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "struct@0.65",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "struct@0.8",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "struct@0.5+quant",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "quant",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "kept_previous_acceptable",
+        "candidate": "unstructured@0.4",
+        "reason": "candidate Pareto-dominated by previous acceptable"
+      },
+      {
+        "event": "rejected",
+        "candidate": "distilled",
+        "rolled_back_to": "struct@0.5",
+        "violations": [
+          "HitRate@10: abs loss 0.0622 > 0.0200",
+          "NDCG@10: abs loss 0.0988 > 0.0200"
+        ]
+      },
+      {
+        "event": "rejected",
+        "candidate": "combined",
+        "rolled_back_to": "struct@0.5",
+        "violations": [
+          "HitRate@10: abs loss 0.0700 > 0.0200",
+          "NDCG@10: abs loss 0.1021 > 0.0200"
+        ]
+      }
+    ]
+  },
+  "last_acceptable_per_seed": {
+    "0": "unstructured@0.4",
+    "1": "quant",
+    "2": "struct@0.5"
+  }
+}
