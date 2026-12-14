@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "Accuracy-Guided Compression with Fast Model Recovery for Sequential Recommendation"
+type: software
+version: 0.1.0
+date-released: "2026-12-13"
+license: MIT
+authors:
+  - name: "TODO: add author names and affiliations"
+repository-code: "TODO: add repository URL"
+abstract: >-
+  A reproducible controller that compresses self-attention sequential recommenders (structured and
+  unstructured pruning, INT8 quantization, distillation), decides acceptance from configured
+  validation-quality constraints, attempts fast fine-tuning recovery when a constraint is violated,
+  rolls back safely on failure, and selects models on an accuracy-efficiency Pareto trade-off.
+keywords:
+  - recommender systems
+  - model compression
+  - pruning
+  - quantization
+  - knowledge distillation
