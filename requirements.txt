@@ -1,8 +1,0 @@
-# Runtime (CPU is sufficient; the reported results were produced on a single CPU core)
-torch>=2.1
-numpy>=1.24
-pandas>=2.0
-scipy>=1.10
-matplotlib>=3.7
-# Tests
-pytest>=7
