@@ -1,0 +1,21 @@
+{
+  "n_users": 120, "n_items": 60, "avg_events_per_user": 25, "max_seq_len": 30, "min_seq_len": 3,
+  "seq_len": 12, "n_candidates": 12, "data_seed": 7,
+  "baseline_hidden": 16, "baseline_layers": 2, "baseline_heads": 4,
+  "student_hidden": 8, "student_layers": 1, "student_heads": 2,
+  "batch_size": 32, "steps_baseline": 25, "steps_distill": 15,
+  "keep_ratios": [0.5, 0.8],
+  "quant_struct_keep": 0.5, "combined_keep": 0.7,
+  "unstructured_sparsity": 0.4, "unstructured_rounds": 2,
+  "candidates": null,
+  "ablation_families": ["structured"],
+  "seeds": [0, 1],
+  "bench_batch_sizes": [1, 8],
+  "guided": {
+    "k": 10,
+    "thresholds": {"hit_abs": 0.02, "ndcg_abs": 0.02},
+    "recovery": {"enabled": true, "lr": 0.001, "max_steps": 20, "eval_every": 10, "patience": 2},
+    "continue_after_accept": true,
+    "selection_rule": "min_flops"
+  }
+}
