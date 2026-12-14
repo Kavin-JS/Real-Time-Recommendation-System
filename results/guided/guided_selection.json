@@ -1,0 +1,29 @@
+{
+  "any_acceptable": true,
+  "acceptable": [
+    "struct@0.25",
+    "struct@0.4",
+    "struct@0.5",
+    "struct@0.65",
+    "struct@0.8",
+    "struct@0.5+quant",
+    "quant",
+    "unstructured@0.4"
+  ],
+  "pareto": [
+    "struct@0.25",
+    "struct@0.4",
+    "unstructured@0.4"
+  ],
+  "pareto_with_model_size": [
+    "struct@0.25",
+    "struct@0.4",
+    "struct@0.5+quant",
+    "quant",
+    "unstructured@0.4"
+  ],
+  "recommended": "struct@0.25",
+  "rule": "min_flops",
+  "closest": [],
+  "message": "recommended by rule 'min_flops' among Pareto-optimal acceptable candidates"
+}
