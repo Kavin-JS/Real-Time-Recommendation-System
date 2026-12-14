@@ -9,8 +9,9 @@
 | Threads | `torch.set_num_threads(1)` |
 
 ## What is deterministic and what is not
-* **Accuracy metrics are deterministic** for a given seed on the same PyTorch/CPU: re-running `make train` after a
-  container reset reproduced the same baseline validation numbers. Different PyTorch versions or CPU kernels may
+* **Accuracy metrics are deterministic** for a given seed on the same PyTorch/CPU. Verified: retraining seed 0 from a fresh
+  `git clone` (torch 2.15.0, same CPU) reproduced **every** metric, decision, recovery history and ablation value in
+  `results/guided/seed0.json` to within 1e-9 (0 differing fields). Different PyTorch versions or CPU kernels may
   change last-digit values.
 * **Wall-clock timings are *not* reproducible** on a shared core (see `figures/fig7_timing_noise.png`). Re-running the
   benchmark stage will give different latency/throughput/peak-memory numbers; dense/effective FLOPs, parameter
