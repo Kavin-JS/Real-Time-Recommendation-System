@@ -1,4 +1,11 @@
-# Accuracy-Guided Compression with Fast Model Recovery for Sequential Recommendation
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/hero.svg">
+    <img src=".github/readme/light/hero.svg" alt="RecAccel: Compress a recommender without breaking its quality budget." width="100%">
+  </picture>
+</p>
+
+**Accuracy-Guided Compression with Fast Model Recovery for Sequential Recommendation**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20only-orange)](requirements.txt)
@@ -20,7 +27,28 @@ rejecting, or rolling back. Accepted candidates are compared on an accuracy–ef
 > for Real-Time Recommendation Systems"*; it is not the authors' code and its absolute numbers are not
 > comparable to that paper's.
 
-## Key findings (all measured; see [docs/RESULTS.md](docs/RESULTS.md))
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/stats.svg">
+    <img src=".github/readme/light/stats.svg" alt="-75% dense FLOPs, best accepted; 0.010 test Hit@10 lost; 8 of 10 candidates accepted; 44 tests" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/flow.svg">
+    <img src=".github/readme/light/flow.svg" alt="The controller loop: Baseline, then Compress, then Validate, then Recover, then Accept / reject" width="100%">
+  </picture>
+</p>
+
+<a id="key-findings-all-measured-see-docsresultsmddocsresultsmd"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-01.svg">
+    <img src=".github/readme/light/h-01.svg" alt="Key findings (all measured; see [docs/RESULTS.md](docs/RESULTS.md))" width="100%">
+  </picture>
+</p>
 
 1. **The controller works end to end.** With thresholds fixed *before* any run (validation loss ≤ 0.02 on
    Hit Rate@10 and NDCG@10), 8 of 10 compression candidates were accepted in all 3 seeds; the distilled and
@@ -37,7 +65,14 @@ rejecting, or rolling back. Accepted candidates are compared on an accuracy–ef
 4. **Wall-clock timings are noisy on this machine** (the same checkpoint measured 1.58 ms and 0.91 ms at batch 1);
    analytic FLOPs are the reliable efficiency signal here ([Fig. 7](#measurement-reliability)).
 
-## Method in one paragraph
+<a id="method-in-one-paragraph"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-02.svg">
+    <img src=".github/readme/light/h-02.svg" alt="Method in one paragraph" width="100%">
+  </picture>
+</p>
 
 *(A)* train and checkpoint a baseline; *(B)* apply a compression candidate (structured/unstructured pruning,
 INT8 quantization, distillation, or combinations); *(C)* compute absolute (and optionally relative) quality
@@ -48,7 +83,14 @@ recovered model, or reject the candidate and report a rollback to the last accep
 accepted candidates on a validation-quality-vs-efficiency Pareto set. The held-out **test** split is used for
 reporting only (a unit test verifies decisions do not change when test metrics are replaced by arbitrary values).
 
-## Results
+<a id="results"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-03.svg">
+    <img src=".github/readme/light/h-03.svg" alt="Results" width="100%">
+  </picture>
+</p>
 
 Baseline: 58.6K parameters, 2,560K dense FLOPs, held-out test Hit Rate@10 0.669 ± 0.010 / NDCG@10 0.474 ± 0.006
 (mean ± std over 3 seeds). Acceptance is decided on validation; test numbers are for reporting.
@@ -98,7 +140,14 @@ is explained by additional training.
 All figures are also available as vector PDFs in [`figures/`](figures) and are regenerated from
 [`results/guided/`](results/guided) by `make figures` (no training needed).
 
-## Quick start
+<a id="quick-start"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-04.svg">
+    <img src=".github/readme/light/h-04.svg" alt="Quick start" width="100%">
+  </picture>
+</p>
 
 ```bash
 git clone <this repository> && cd guided-compression-recsys
@@ -145,7 +194,14 @@ record["status"]      # accepted | accepted_after_recovery | rejected  (+ rollba
 
 The controller is model-agnostic: it only needs `eval_val`, `eval_test` and `finetune_chunk` callables.
 
-## Repository layout
+<a id="repository-layout"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-05.svg">
+    <img src=".github/readme/light/h-05.svg" alt="Repository layout" width="100%">
+  </picture>
+</p>
 
 ```
 recaccel/                     installable package
@@ -165,7 +221,14 @@ figures/                      publication figures (PDF + PNG)
 docs/                         RESULTS.md (full report), REPRODUCIBILITY.md, BASELINES.md
 ```
 
-## Limitations (read this before citing numbers)
+<a id="limitations-read-this-before-citing-numbers"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-06.svg">
+    <img src=".github/readme/light/h-06.svg" alt="Limitations (read this before citing numbers)" width="100%">
+  </picture>
+</p>
 
 * **Synthetic data.** The real Alibaba Taobao UserBehavior dataset is not used (login-gated); a generator with the
   same schema and long-tail statistics stands in. Nothing here is evidence about production recommendation quality.
@@ -181,7 +244,14 @@ docs/                         RESULTS.md (full report), REPRODUCIBILITY.md, BASE
 
 Full list and the experiments that were *not* run: [docs/RESULTS.md](docs/RESULTS.md#limitations-unsuccessful-results-and-things-to-be-careful-about).
 
-## Citation
+<a id="citation"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-07.svg">
+    <img src=".github/readme/light/h-07.svg" alt="Citation" width="100%">
+  </picture>
+</p>
 
 If this code or its findings are useful, please cite (fill in the placeholders — see [`CITATION.cff`](CITATION.cff)):
 
@@ -198,6 +268,13 @@ If this code or its findings are useful, please cite (fill in the placeholders �
 Please also cite the work whose techniques this repository re-implements: J. Shao et al., *Deep Learning Model
 Acceleration and Optimization Strategies for Real-Time Recommendation Systems*.
 
-## License
+<a id="license"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-08.svg">
+    <img src=".github/readme/light/h-08.svg" alt="License" width="100%">
+  </picture>
+</p>
 
 MIT — see [LICENSE](LICENSE).
