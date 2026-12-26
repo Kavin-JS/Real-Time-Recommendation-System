@@ -12,7 +12,7 @@
 [![Tests](https://img.shields.io/badge/tests-44%20passing-brightgreen)](tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-A reproducible research codebase for compressing self-attention sequential recommenders **under an explicit
+This is my reproducible research codebase for compressing self-attention sequential recommenders **under an explicit
 quality budget**. A controller applies a compression method, measures quality loss on a *validation* split,
 and — if a configured constraint is violated — attempts *fast fine-tuning recovery* before accepting,
 rejecting, or rolling back. Accepted candidates are compared on an accuracy–efficiency Pareto front.
@@ -22,9 +22,9 @@ rejecting, or rolling back. Accepted candidates are compared on an accuracy–ef
 </p>
 
 > **Status: research code.** Results are measured on a *synthetic* Taobao-schema dataset, 3 seeds, one CPU
-> core. See [Limitations](#limitations-read-this-before-citing-numbers). This is an independent
-> re-implementation of ideas from Shao et al., *"Deep Learning Model Acceleration and Optimization Strategies
-> for Real-Time Recommendation Systems"*; it is not the authors' code and its absolute numbers are not
+> core. See [Limitations](#limitations-read-this-before-citing-numbers). I independently
+> re-implemented ideas from Shao et al., *"Deep Learning Model Acceleration and Optimization Strategies
+> for Real-Time Recommendation Systems"*; this is my code, not theirs, and my absolute numbers are not
 > comparable to that paper's.
 
 <p align="center">
@@ -150,7 +150,7 @@ All figures are also available as vector PDFs in [`figures/`](figures) and are r
 </p>
 
 ```bash
-git clone <this repository> && cd guided-compression-recsys
+git clone https://github.com/Kavin-JS/Real-Time-Recommendation-System.git && cd Real-Time-Recommendation-System
 python -m venv .venv && source .venv/bin/activate
 pip install torch                      # CPU build is enough
 pip install -e ".[dev]"
@@ -253,19 +253,19 @@ Full list and the experiments that were *not* run: [docs/RESULTS.md](docs/RESULT
   </picture>
 </p>
 
-If this code or its findings are useful, please cite (fill in the placeholders — see [`CITATION.cff`](CITATION.cff)):
+If my code or findings are useful to you, please cite:
 
 ```bibtex
 @misc{guided_compression_recsys,
   title  = {Accuracy-Guided Compression with Fast Model Recovery for Sequential Recommendation},
-  author = {TODO: authors},
+  author = {Kavin J S},
   year   = {2026},
   note   = {Software and measured results, version 0.1.0},
-  url    = {TODO: repository URL}
+  url    = {https://github.com/Kavin-JS/Real-Time-Recommendation-System}
 }
 ```
 
-Please also cite the work whose techniques this repository re-implements: J. Shao et al., *Deep Learning Model
+Please also cite the work whose techniques I re-implemented: J. Shao et al., *Deep Learning Model
 Acceleration and Optimization Strategies for Real-Time Recommendation Systems*.
 
 <a id="license"></a>
@@ -278,3 +278,10 @@ Acceleration and Optimization Strategies for Real-Time Recommendation Systems*.
 </p>
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>.<br>
+  <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
+</p>
