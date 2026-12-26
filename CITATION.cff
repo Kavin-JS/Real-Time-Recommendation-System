@@ -6,7 +6,8 @@ version: 0.1.0
 date-released: "2026-12-13"
 license: MIT
 authors:
-  - name: "Kavin J S"
+  - given-names: "Kavin"
+    family-names: "J S"
     affiliation: "Amrita Vishwa Vidyapeetham, Chennai"
 repository-code: "https://github.com/Kavin-JS/Real-Time-Recommendation-System"
 abstract: >-
