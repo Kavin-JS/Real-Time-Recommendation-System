@@ -6,8 +6,9 @@ version: 0.1.0
 date-released: "2026-12-13"
 license: MIT
 authors:
-  - name: "TODO: add author names and affiliations"
-repository-code: "TODO: add repository URL"
+  - name: "Kavin J S"
+    affiliation: "Amrita Vishwa Vidyapeetham, Chennai"
+repository-code: "https://github.com/Kavin-JS/Real-Time-Recommendation-System"
 abstract: >-
   A reproducible controller that compresses self-attention sequential recommenders (structured and
   unstructured pruning, INT8 quantization, distillation), decides acceptance from configured
