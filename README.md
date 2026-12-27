@@ -150,7 +150,7 @@ All figures are also available as vector PDFs in [`figures/`](figures) and are r
 </p>
 
 ```bash
-git clone https://github.com/Kavin-JS/Real-Time-Recommendation-System.git && cd Real-Time-Recommendation-System
+git clone https://github.com/Kavin-JS/RecAccel.git && cd RecAccel
 python -m venv .venv && source .venv/bin/activate
 pip install torch                      # CPU build is enough
 pip install -e ".[dev]"
@@ -261,7 +261,7 @@ If my code or findings are useful to you, please cite:
   author = {Kavin J S},
   year   = {2026},
   note   = {Software and measured results, version 0.1.0},
-  url    = {https://github.com/Kavin-JS/Real-Time-Recommendation-System}
+  url    = {https://github.com/Kavin-JS/RecAccel}
 }
 ```
 

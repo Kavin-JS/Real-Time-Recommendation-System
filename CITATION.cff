@@ -9,7 +9,7 @@ authors:
   - given-names: "Kavin"
     family-names: "J S"
     affiliation: "Amrita Vishwa Vidyapeetham, Chennai"
-repository-code: "https://github.com/Kavin-JS/Real-Time-Recommendation-System"
+repository-code: "https://github.com/Kavin-JS/RecAccel"
 abstract: >-
   A reproducible controller that compresses self-attention sequential recommenders (structured and
   unstructured pruning, INT8 quantization, distillation), decides acceptance from configured
