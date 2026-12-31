@@ -1,8 +1,6 @@
-import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import DataLoader
 
 
 def _attn_kd_loss(student_attn_layers, teacher_attn_layers):

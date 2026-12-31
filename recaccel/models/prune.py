@@ -104,8 +104,7 @@ def sparsity_report(model, masks):
 # attention heads / FFN neurons, shrinking the matrices themselves, which
 # is what gives a genuine, measurable latency reduction on ordinary dense
 # kernels with no special sparse hardware required.
-import torch.nn as nn
-from recaccel.models.recommender import MultiHeadSelfAttention, FeedForward, TransformerBlock
+from recaccel.models.recommender import MultiHeadSelfAttention, FeedForward
 
 
 @torch.no_grad()
