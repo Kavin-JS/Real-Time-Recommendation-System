@@ -1,136 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RecAccel · Kavin J S</title>
-<meta name="description" content="Accuracy-guided compression of a sequential recommender, with honest results.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
-<style>/* Hallmark · shape: long document · genre: editorial · theme: Specimen (by request) · redesign: full · copy: verbatim
- * hero: Poster · nav: edge-aligned · footer: mast · imagery: the project's own diagram and chart · signature: the name set between metric guides
- * axes: light/high-contrast-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, the guides carry the hero so the rest stays ruled and quiet */
-/* Hallmark · dropped "Run it" · the label repeated its own heading word for word; the status glyph and link arrows removed, middle dot set as a comma */
-/* Hallmark · waive 80 · the page's own network diagram · user material carried over */
-/* Hallmark · waive 77 · the run section is the repo's own seven command lines · a code block has no more content to give */
-@import url("./tokens.css");
-@import url("./base.css");
-:root[data-invert]{--color-paper:var(--night-paper);--color-paper-2:var(--night-paper-2);--color-paper-3:var(--night-paper-3);--color-ink:var(--night-ink);--color-ink-2:var(--night-ink-2);--color-muted:var(--night-muted);--color-rule:var(--night-rule);--color-rule-2:var(--night-rule-2);--color-accent:var(--night-accent);--color-accent-ink:var(--night-accent-ink);--color-focus:var(--night-focus);--color-guide:var(--night-guide);--color-field:var(--night-field);}
-
-body{font-variant-numeric:tabular-nums}
-h1{font-variation-settings:"opsz" 11}h2{font-variation-settings:"opsz" 96}
-.giant{display:block;width:max-content;max-width:100%;white-space:nowrap}
-.block{padding-block:var(--section-gap-s)}
-.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-xl) var(--space-2xl)}
-.row{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-lg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-lg);border:1px solid var(--color-rule-2);border-radius:var(--radius-pill);background:transparent;color:var(--color-ink);font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
-.btn:hover{background:var(--color-paper-2)}
-.btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.bar-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-xs) var(--space-lg);padding-block:var(--space-md);border-bottom:1px solid var(--color-rule);font-size:var(--text-sm)}
-.bar-top a,.bar-top button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap}
-pre{margin:0;padding:var(--space-lg);border:1px solid var(--color-rule);border-radius:var(--radius-card);background:var(--color-paper-2);font:400 var(--text-sm)/1.7 var(--font-outlier);white-space:pre-wrap;overflow-wrap:anywhere}
-
-.bar-top .links{display:flex;gap:var(--space-md)}
-.bar-top button{background:none;border:0;color:inherit;cursor:pointer}
-.hero{padding-block:var(--space-2xl) var(--section-gap-s)}
-.word{position:relative;margin-bottom:var(--space-xl)}
-h1.giant{line-height:1.02}
-.guide{position:absolute;left:0;width:100%;height:0;border-top:1px solid var(--color-guide);pointer-events:none}
-.guide.cap{top:17%}.guide.ex{top:34%}.guide.base{top:79%}
-.hero .cols{align-items:start}
-.hero .lead{font-size:var(--text-2xl);line-height:1.3;max-width:24ch}
-.cap-note,.sublabel{margin-top:var(--space-md);font-size:var(--text-sm);font-weight:500;color:var(--color-muted)}
-.btn.primary{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-paper)}
-.motif{width:100%;max-width:520px;height:auto;justify-self:end;fill:currentColor;color:var(--color-ink);--acc:var(--color-accent)}
-.motif .hi{fill:var(--acc);stroke:var(--acc)}.motif .no{fill:none}
-.motif text{font-family:var(--font-body);font-size:var(--text-xl)}
-.well{background:var(--color-paper-2);border-block:1px solid var(--color-rule)}
-.sec h2[data-fit]{font-size:var(--text-section)!important;white-space:normal;margin:0}
-.sec p+p{margin-top:var(--space-md)}
-#results h2{font-variation-settings:"opsz" 24}
-#what p.lead{font-family:var(--font-display);font-size:var(--text-section);line-height:1.15;max-width:28ch}
-#run .cols{grid-template-columns:minmax(0,1fr)}
-#run pre{font-size:var(--text-lg);padding:var(--space-xl)}
-@media (max-width:40rem){#run pre{font-size:var(--text-xs);padding:var(--space-md)}}
-.sec .sublabel{margin-top:var(--space-sm)}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--color-rule-2)}
-.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--space-xs) var(--space-lg);padding-block:var(--space-md);border-bottom:1px solid var(--color-rule)}
-.list li span:first-child{font-family:var(--font-display);font-size:var(--text-title)}
-.scroll{margin-block:var(--space-2xl);overflow-x:auto}
-table{width:100%;border-collapse:collapse;border-top:3px double var(--color-rule-2)}
-th,td{padding:var(--space-md) var(--space-xs);border-bottom:1px solid var(--color-rule);text-align:right;vertical-align:top}
-th:first-child,td:first-child{text-align:left}
-th{font-size:var(--text-sm);font-weight:500;color:var(--color-muted)}
-td:first-child{font-weight:500}
-#results .cols>p{margin:0}
-figure{margin:0}
-figure img{width:100%;border:1px solid var(--color-rule);background:var(--color-field,var(--color-paper))}
-figcaption{margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-muted)}
-.ink{--color-paper:var(--night-paper);--color-ink:var(--night-ink);--color-rule:var(--night-rule);--color-rule-2:var(--night-rule-2);--color-muted:var(--night-muted);--color-focus:var(--night-focus);background:var(--color-paper);color:var(--color-ink)}
-.end{border-top:3px double var(--color-rule-2)}
-.end .giant{font-family:var(--font-display);font-variation-settings:"opsz" 11;line-height:1.02;letter-spacing:var(--tracking-display)}
-@media (max-width:60rem){.cols{grid-template-columns:minmax(0,1fr)}.motif{justify-self:start}.list li{grid-template-columns:minmax(0,1fr)}th,td{font-size:var(--text-xs);padding-inline:var(--space-2xs)}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RecAccel: how much of the network can go?</title>
+  <meta name="description" content="Prune a sequential recommender and see the recorded cost, quality and speed. Research code by Kavin J S, measured on synthetic data.">
+  <meta name="theme-color" content="#dfe4e8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d3b47'/%3E%3Cpath d='M6 8h5v16H6zM13.500 8h5v16h-5z' fill='%23e5006d'/%3E%3Cpath d='M21 19h5v5h-5z' fill='%23dfe4e8'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/RecAccel/assets/index-BcAAFOMl.js"></script>
+  <link rel="stylesheet" crossorigin href="/RecAccel/assets/index-BVd3wuBf.css">
 </head>
 <body>
-<header id="top" class="poster">
-<div class="container">
-<nav class="bar-top"><a href="https://kavinjs.me">Kavin J S</a><span class="links"><a href="#how">How</a><a href="#results">Results</a><a href="https://github.com/Kavin-JS/RecAccel">Code</a><button id="flip" type="button" aria-label="Invert colours">◐</button></span></nav>
-</div>
-<div class="container hero">
-<div class="word"><h1 class="giant" data-fit="0.9">RecAccel</h1><span class="guide cap" aria-hidden="true"></span><span class="guide ex" aria-hidden="true"></span><span class="guide base" aria-hidden="true"></span></div>
-<div class="cols">
-<div><p class="lead">Compressing a sequential recommender while keeping quality loss within a fixed budget.</p>
-<p class="cap-note">Research code, synthetic data</p>
-<div class="row"><a class="btn primary" href="https://github.com/Kavin-JS/RecAccel">Source on GitHub</a></div></div>
-<svg class="motif" viewBox="0 0 600 420" aria-hidden="true"><path d="M60 133L220 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 133L220 81" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 133L220 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 133L220 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 133L220 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 133L220 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 133L220 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 133L220 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 184L220 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 184L220 81" stroke="var(--acc)" stroke-width="4" opacity="1" /><path d="M60 184L220 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 184L220 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 184L220 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 184L220 287" stroke="var(--acc)" stroke-width="4" opacity="1" /><path d="M60 184L220 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 184L220 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 236L220 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 236L220 81" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 236L220 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 236L220 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 236L220 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 236L220 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 236L220 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 236L220 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 287L220 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 287L220 81" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 287L220 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 287L220 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 287L220 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 287L220 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 287L220 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M60 287L220 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 30L380 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 30L380 81" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 30L380 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 30L380 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 30L380 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 30L380 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 30L380 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 30L380 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 81L380 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 81L380 81" stroke="var(--acc)" stroke-width="4" opacity="1" /><path d="M220 81L380 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 81L380 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 81L380 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 81L380 287" stroke="var(--acc)" stroke-width="4" opacity="1" /><path d="M220 81L380 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 81L380 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 133L380 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 133L380 81" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 133L380 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 133L380 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 133L380 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 133L380 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 133L380 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 133L380 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 184L380 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 184L380 81" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 184L380 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 184L380 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 184L380 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 184L380 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 184L380 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 184L380 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 236L380 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 236L380 81" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 236L380 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 236L380 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 236L380 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 236L380 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 236L380 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 236L380 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 287L380 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 287L380 81" stroke="var(--acc)" stroke-width="4" opacity="1" /><path d="M220 287L380 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 287L380 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 287L380 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 287L380 287" stroke="var(--acc)" stroke-width="4" opacity="1" /><path d="M220 287L380 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 287L380 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 339L380 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 339L380 81" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 339L380 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 339L380 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 339L380 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 339L380 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 339L380 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 339L380 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 390L380 30" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 390L380 81" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 390L380 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 390L380 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 390L380 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 390L380 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 390L380 339" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M220 390L380 390" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 30L540 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 30L540 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 30L540 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 30L540 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 81L540 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 81L540 184" stroke="var(--acc)" stroke-width="4" opacity="1" /><path d="M380 81L540 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 81L540 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 133L540 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 133L540 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 133L540 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 133L540 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 184L540 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 184L540 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 184L540 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 184L540 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 236L540 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 236L540 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 236L540 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 236L540 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 287L540 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 287L540 184" stroke="var(--acc)" stroke-width="4" opacity="1" /><path d="M380 287L540 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 287L540 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 339L540 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 339L540 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 339L540 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 339L540 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 390L540 133" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 390L540 184" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 390L540 236" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><path d="M380 390L540 287" stroke="currentColor" stroke-width="1" opacity="0.18" stroke-dasharray="4 5"/><circle cx="60" cy="133" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="184" r="15" class="hi" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="236" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="287" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="220" cy="30" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="220" cy="81" r="15" class="hi" stroke="currentColor" stroke-width="2"/><circle cx="220" cy="133" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="220" cy="184" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="220" cy="236" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="220" cy="287" r="15" class="hi" stroke="currentColor" stroke-width="2"/><circle cx="220" cy="339" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="220" cy="390" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="30" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="81" r="15" class="hi" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="133" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="184" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="236" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="287" r="15" class="hi" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="339" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="390" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="540" cy="133" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="540" cy="184" r="15" class="hi" stroke="currentColor" stroke-width="2"/><circle cx="540" cy="236" r="15" class="no" stroke="currentColor" stroke-width="2"/><circle cx="540" cy="287" r="15" class="no" stroke="currentColor" stroke-width="2"/></svg>
-</div>
-</div>
-</header>
-<main>
-<section class="sec block" id="what"><div class="container cols">
-<h2>What it does</h2>
-<div><p class="lead">A controller shrinks the model and checks the quality loss. If it is over budget, it tries to recover, then accepts or rolls back.</p><p>The budget was fixed before any run: lose at most 0.02 on Hit Rate@10 and NDCG@10, measured on a validation split. Test data is used for reporting only.</p></div>
-</div></section>
-<section class="sec block well" id="how"><div class="container cols">
-<div><h2>Method</h2><p class="sublabel">How it works</p></div>
-<ul class="list"><li><span>1. Baseline</span><span>Train a self-attention recommender and checkpoint it.</span></li><li><span>2. Compress</span><span>Structured or unstructured pruning, INT8 quantization, distillation, or a mix.</span></li><li><span>3. Check</span><span>Compare quality loss on validation with the budget.</span></li><li><span>4. Recover</span><span>If it fails, fine-tune a copy in short chunks and keep the best snapshot.</span></li><li><span>5. Decide</span><span>Accept, or reject and roll back. Accepted models are compared on a Pareto front.</span></li></ul>
-</div></section>
-<section class="sec block" id="results"><div class="container">
-<div class="cols">
-<div><h2 class="giant" data-fit=".8">−75% FLOPs</h2><p class="sublabel">Results, 3 seeds, one CPU core</p></div>
-<div><p>Structured pruning keeping 25% of heads and neurons: dense FLOPs 2,560K to 642K, parameters down 48%, test loss 0.010 Hit Rate and 0.014 NDCG against the original. Its NDCG margin is within validation noise.</p></div>
-</div>
-<div class="scroll"><table><thead><tr><th>Candidate</th><th>Accepted</th><th>FLOPs (K)</th><th>Test Hit@10</th></tr></thead><tbody><tr><td>Baseline</td><td>n/a</td><td>2,560</td><td>0.669</td></tr><tr><td>Struct, keep 0.25</td><td>3/3</td><td>642</td><td>0.659</td></tr><tr><td>Struct, keep 0.5</td><td>3/3</td><td>1,282</td><td>0.674</td></tr><tr><td>INT8 only</td><td>3/3</td><td>2,560</td><td>0.666</td></tr><tr><td>Unstructured 40%</td><td>3/3</td><td>2,560</td><td>0.686</td></tr><tr><td>Distilled student</td><td>0/3</td><td>181</td><td>0.639</td></tr><tr><td>Combined</td><td>0/3</td><td>103</td><td>0.640</td></tr></tbody></table></div>
-<div class="cols"><p><strong>The catch:</strong> where a compressed model beats the baseline, most of the apparent gain comes from extra training, not compression. Fine-tuning the uncompressed model for the same budget takes it from 0.669 to about 0.690. Nothing here shows that pruning improves accuracy.</p><figure><img width="1583" height="690" src="ablation.png" alt="Chart comparing compressed and recovered models with an uncompressed baseline given the same extra training" loading="lazy"><figcaption>Fair fine-tuning ablation</figcaption></figure></div>
-</div></section>
-<section class="sec block ink" id="limits"><div class="container cols">
-<div><h2>Limits</h2><p class="sublabel">What this is not</p></div>
-<ul class="list"><li><span>Data</span><span>Synthetic, with the Taobao schema. Not the real dataset.</span></li><li><span>Baseline</span><span>Under-trained (200 steps), which makes acceptance lenient.</span></li><li><span>Statistics</span><span>3 seeds. Validation noise is about the size of the threshold.</span></li><li><span>Speed</span><span>Wall-clock timings were noisy. INT8 was not faster than FP32. No GPU run.</span></li><li><span>Credit</span><span>My re-implementation of ideas from Shao et al. on accelerating real-time recommenders. Numbers are not comparable with theirs.</span></li></ul>
-</div></section>
-<section class="sec block" id="run"><div class="container cols">
-<h2>Run it</h2>
-<pre>git clone https://github.com/Kavin-JS/RecAccel.git &amp;&amp; cd RecAccel
-python -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install torch          # CPU build is enough
-pip install -e ".[dev]"
-make test                  # 44 tests
-make smoke                 # tiny end-to-end run
-make reproduce             # full experiment</pre>
-</div></section>
-</main>
-<footer class="poster end block"><div class="container">
-<p class="giant" data-fit=".9">RecAccel</p>
-<div class="row"><a class="btn" href="https://kavinjs.me">kavinjs.me</a><a class="btn" href="#top">Back to top</a></div>
-</div></footer>
-<script>
-function fit(){document.querySelectorAll('[data-fit]').forEach(el=>{const room=(el.closest('.sec,.poster').clientWidth-80)*el.dataset.fit;el.style.fontSize='100px';el.style.fontSize=Math.min(100*room/el.offsetWidth,innerHeight*.22)+'px'})}
-const still=matchMedia('(prefers-reduced-motion: reduce)');
-function move(){if(still.matches)return;document.querySelectorAll('header.poster').forEach(p=>{const t=Math.min(1,Math.abs(p.getBoundingClientRect().top)/innerHeight);p.style.setProperty('--d',`${28+60*t*t}vmin`)})}
-document.fonts.ready.then(fit);addEventListener('resize',fit);addEventListener('scroll',move,{passive:true});fit();move();
-document.getElementById('flip').onclick=()=>document.documentElement.toggleAttribute('data-invert');
-</script>
+  <div id="root"></div>
+  <noscript><p style="padding:24px">Keeping a quarter of heads and neurons cut dense FLOPs from 2,560K to 642K. The workbench needs JavaScript. <a href="https://github.com/Kavin-JS/RecAccel">Source on GitHub</a>.</p></noscript>
 </body>
 </html>
